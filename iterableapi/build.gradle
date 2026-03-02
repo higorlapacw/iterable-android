@@ -121,7 +121,7 @@ if (System.getenv("GITHUB_TOKEN")) {
             repositories {
                 maven {
                     name = "GitHubPackages"
-                    url = uri("https://maven.pkg.github.com/cloudwalk/iterable-android")
+                    url = uri("https://maven.pkg.github.com/higorlapacw/iterable-android")
                     credentials {
                         username = System.getenv("GITHUB_ACTOR") ?: (findProperty("gpr.user") ?: "cloudwalk")
                         password = System.getenv("GITHUB_TOKEN") ?: (findProperty("gpr.key") ?: "")
