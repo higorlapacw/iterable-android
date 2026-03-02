@@ -22,6 +22,9 @@ jobs:
           java-version: '11'
           distribution: 'temurin'
 
+      - name: Create local.properties for CI
+        run: echo "sdk.dir=/usr/local/lib/android/sdk" > local.properties
+
       - name: Publish to GitHub Packages
         run: ./gradlew :iterableapi:publish --no-daemon
         env:
