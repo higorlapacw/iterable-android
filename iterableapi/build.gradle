@@ -11,7 +11,7 @@ android {
         minSdkVersion 16
         targetSdkVersion 27
 
-        buildConfigField "String", "ITERABLE_SDK_VERSION", "\"3.4.0\""
+        buildConfigField "String", "ITERABLE_SDK_VERSION", "\"3.4.1-cw\""
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -71,7 +71,7 @@ ext {
     siteUrl = 'https://github.com/Iterable/iterable-android-sdk'
     gitUrl = 'https://github.com/Iterable/iterable-android-sdk.git'
 
-    libraryVersion = '3.4.0'
+    libraryVersion = '3.4.1-cw'
 
     developerId = 'davidtruong'
     developerName = 'David Truong'
@@ -110,4 +110,32 @@ afterEvaluate {
     javadoc.classpath += files(android.libraryVariants.collect { variant -> variant.javaCompile.classpath.files })
     javadoc.classpath += files(android.libraryVariants.collect { variant -> "build/generated/source/r/${variant.flavorName}/${variant.buildType.name}" })
     javadoc.classpath += files(android.libraryVariants.collect { variant -> "build/generated/source/buildConfig/${variant.flavorName}/${variant.buildType.name}" })
+}
+
+// GitHub Packages publishing (cloudwalk fork)
+if (System.getenv("GITHUB_TOKEN")) {
+    apply plugin: 'maven-publish'
+
+    afterEvaluate {
+        publishing {
+            repositories {
+                maven {
+                    name = "GitHubPackages"
+                    url = uri("https://maven.pkg.github.com/cloudwalk/iterable-android")
+                    credentials {
+                        username = System.getenv("GITHUB_ACTOR") ?: (findProperty("gpr.user") ?: "cloudwalk")
+                        password = System.getenv("GITHUB_TOKEN") ?: (findProperty("gpr.key") ?: "")
+                    }
+                }
+            }
+            publications {
+                release(MavenPublication) {
+                    groupId = 'com.cloudwalk'
+                    artifactId = 'iterableapi'
+                    version = '3.4.1-cw'
+                    from components.release
+                }
+            }
+        }
+    }
 }
